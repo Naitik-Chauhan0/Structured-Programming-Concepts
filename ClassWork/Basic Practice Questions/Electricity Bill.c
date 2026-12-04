@@ -1,8 +1,8 @@
 #include <stdio.h>
 int main(){
-    int units;
+    int units; // electricity bill
     printf("Enter the number of units consumed :");
-    scanf("%d",&units);
+    scanf("%d",&units);                             
     int subbill;
     subbill = (units <=100 )?units*2:
                 (units <=300)?100*2 + (units-100)*3:
