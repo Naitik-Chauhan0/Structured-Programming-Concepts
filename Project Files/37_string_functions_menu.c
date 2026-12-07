@@ -1,67 +1,48 @@
 #include <stdio.h>
 #include <string.h>
-
-void reverseString(char s[]) {
-    int i, j;
-    char temp;
-    for (i = 0, j = (int)strlen(s) - 1; i < j; i++, j--) {
-        temp = s[i];
-        s[i] = s[j];
-        s[j] = temp;
-    }
-}
-
-int main() {
-    int choice, result;
+int main()
+{
     char a[100], b[100];
-
-    do {
-        printf("\n1. strlen\n2. strcat\n3. strcpy\n4. strcmp\n5. reverse\n0. Exit\nChoice: ");
-        scanf("%d", &choice);
-
-        switch (choice) {
+    int ch;
+    do
+    {
+        printf("\n1.Length  2.Concat  3.Copy  4.Compare  5.Reverse  6.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
             case 1:
-                printf("Enter a string: ");
                 scanf(" %99[^\n]", a);
-                printf("Length = %zu\n", strlen(a));
+                printf("Length = %lu", (unsigned long)strlen(a));
                 break;
             case 2:
-                printf("Enter first string: ");
-                scanf(" %49[^\n]", a);
-                printf("Enter second string: ");
-                scanf(" %49[^\n]", b);
+                scanf(" %99[^\n]", a);
+                scanf(" %99[^\n]", b);
                 strcat(a, b);
-                printf("Joined string = %s\n", a);
+                printf("Result = %s", a);
                 break;
             case 3:
-                printf("Enter a string: ");
-                scanf(" %99[^\n]", b);
-                strcpy(a, b);
-                printf("Copied string = %s\n", a);
+                scanf(" %99[^\n]", a);
+                strcpy(b, a);
+                printf("Copied = %s", b);
                 break;
             case 4:
-                printf("Enter first string: ");
                 scanf(" %99[^\n]", a);
-                printf("Enter second string: ");
                 scanf(" %99[^\n]", b);
-                result = strcmp(a, b);
-                if (result == 0) printf("Strings are equal\n");
-                else if (result < 0) printf("First string comes before second\n");
-                else printf("First string comes after second\n");
+                printf("%s", strcmp(a, b) == 0 ? "Equal" : "Not Equal");
                 break;
             case 5:
-                printf("Enter a string: ");
                 scanf(" %99[^\n]", a);
-                reverseString(a);
-                printf("Reversed string = %s\n", a);
+                for (int i = strlen(a) - 1; i >= 0; i--)
+                    printf("%c", a[i]);
                 break;
-            case 0:
-                printf("Goodbye\n");
+            case 6:
+                printf("Exit");
                 break;
             default:
-                printf("Invalid choice\n");
+                printf("Invalid choice");
         }
-    } while (choice != 0);
-
+    } while (ch != 6);
     return 0;
 }
+  
