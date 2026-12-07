@@ -1,14 +1,33 @@
 #include <stdio.h>
-
-int main() {
+int main()
+{
     int i;
-    int a = 0, b = 1, next;
-    for (i = 1; i <= 10; i++) {
-        printf("%d ", a);
-        next = a + b;
-        a = b;
-        b = next;
+    printf("Break Statement:\n");
+    for (i = 1; i <= 10; i++)
+    {
+        if (i == 5)
+        {
+            break;
+        }
+        printf("%d ", i);
     }
-    printf("\n");
+    printf("\nContinue Statement:\n");
+    for (i = 1; i <= 10; i++)
+    {
+        if (i == 5)
+        {
+            continue;
+        }
+        printf("%d ", i);
+    }
+    printf("\nGoto Statement:\n");
+    i = 1;
+start:
+    if (i <= 5)
+    {
+        printf("%d ", i);
+        i++;
+        goto start;
+    }
     return 0;
 }
